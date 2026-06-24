@@ -1,6 +1,7 @@
 const { defineConfig } = require('vitest/config')
 const { resolve } = require('path')
 const { default: dts } = require('vite-plugin-dts')
+const { svelte } = require('@sveltejs/vite-plugin-svelte')
 
 const ROOT_DIR = resolve(__dirname)
 const SRC_DIR = resolve(ROOT_DIR, 'src')
@@ -8,6 +9,9 @@ const DIST_DIR = resolve(ROOT_DIR, 'dist')
 const STYLES_DIR = resolve(ROOT_DIR, 'src/styles')
 
 const baseConfig = {
+  plugins: [
+    svelte({ configFile: 'svelte.config.cjs' }),
+  ],
   resolve: {
     alias: { '@': SRC_DIR },
   },
