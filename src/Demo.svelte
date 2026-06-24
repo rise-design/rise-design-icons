@@ -1,8 +1,6 @@
 <script lang="ts"></script>
 
-<div class="demo">
-  Hello World!
-</div>
+<div class="demo">Hello World!</div>
 
 <style lang="less" scoped>
   .demo {

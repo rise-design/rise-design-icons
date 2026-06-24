@@ -1,8 +1,11 @@
 const { browser, node } = require('globals')
 const { configs: jsEslintConfigs } = require('@eslint/js')
 const { configs: tsEslintConfigs, parser: tsEslintParser } = require('typescript-eslint')
+const { configs: svelteEslintConfigs } = require('eslint-plugin-svelte')
 const eslintConfigPrettier = require('eslint-config-prettier/flat')
 const prettierPlugin = require('eslint-plugin-prettier')
+
+const svelteConfig = require('./svelte.config.cjs')
 
 module.exports = [
   /**
@@ -13,7 +16,7 @@ module.exports = [
    * ESlint 基础检测配置
    */
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,svelte}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -21,6 +24,7 @@ module.exports = [
       parserOptions: {
         tsconfigRootDir: __dirname,
         projectService: true,
+        extraFileExtensions: ['.svelte'],
       },
     },
   },
@@ -37,11 +41,21 @@ module.exports = [
     },
   },
   /**
+   * ESlint Svelte 检测配置
+   */
+  ...svelteEslintConfigs['flat/recommended'],
+  {
+    files: ['**/*.svelte'],
+    languageOptions: {
+      parserOptions: { parser: tsEslintParser, svelteConfig },
+    },
+  },
+  /**
    * ESlint Prettier 检测配置（关闭与 Prettier 冲突的 ESLint 规则，必须在 prettier 规则之前）
    */
   eslintConfigPrettier,
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,svelte}'],
     plugins: { prettier: prettierPlugin },
     rules: { 'prettier/prettier': 'warn' },
   }
